@@ -114,7 +114,6 @@ export function PartnersOrbitSection() {
           className="relative mx-auto h-full w-full max-w-[1400px]"
         >
           <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[7.25rem] -translate-x-1/2 -translate-y-1/2 text-center text-white md:w-[min(32rem,70vw)]">
-            <span className="mx-auto mb-4 block h-1.5 w-1.5 rounded-full bg-white md:mb-5 md:h-2 md:w-2" />
             <h2 className="text-[1.35rem] font-medium leading-[1.05] tracking-tight md:text-[clamp(1.7rem,3.4vw,3.25rem)]">
               Las empresas que participan de la hackathon
             </h2>
