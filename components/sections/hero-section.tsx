@@ -8,26 +8,26 @@ const word = "VUELTA";
 
 const sideImages = [
   {
-    src: "https://images.unsplash.com/photo-1517824806704-9040b037703b?q=80&w=1000",
-    alt: "Excursión en la montaña",
+    src: "/images/hero-camion-2.jpg",
+    alt: "Camión en la ruta entre campos",
     position: "left",
     span: 1,
   },
   {
-    src: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000",
-    alt: "Camping bajo las estrellas",
+    src: "/images/hero-planta-1.jpg",
+    alt: "Planta logística con depósitos y camiones",
     position: "left",
     span: 1,
   },
   {
-    src: "https://images.unsplash.com/photo-1533873984035-25970ab07461?q=80&w=1000",
-    alt: "Exploración en el bosque",
+    src: "/images/hero-camion-3.jpg",
+    alt: "Camión junto a silos de acopio",
     position: "right",
     span: 1,
   },
   {
-    src: "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?q=80&w=1000",
-    alt: "Camping junto al lago",
+    src: "/images/hero-planta-2.jpg",
+    alt: "Planta de silos junto a la ruta",
     position: "right",
     span: 1,
   },
@@ -84,7 +84,7 @@ export function HeroSection() {
           {/* Bento Grid Container */}
           <div 
             className="relative flex h-full w-full items-stretch justify-center"
-            style={{ gap: `${gap}px`, padding: `${imageProgress * 16}px`, paddingBottom: `${60 + (imageProgress * 40)}px` }}
+            style={{ gap: `${gap}px`, padding: `${imageProgress * 16}px`, paddingBottom: `${60 + (imageProgress * 40)}px`, transform: "translateY(48px)" }}
           >
             
             {/* Left Column */}
@@ -127,8 +127,8 @@ export function HeroSection() {
               }}
             >
               <Image
-                src="/images/hero-main.png"
-                alt="Paisaje de montaña con carpa al atardecer"
+                src="/images/hero-camion-1.jpg"
+                alt="Camión de carga al atardecer en la ruta"
                 fill
                 className="object-cover"
                 priority

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FooterWordmark } from "@/components/footer-wordmark";
 import { VueltaLogo } from "@/components/vuelta-logo";
 
 const footerLinks = {
@@ -26,7 +27,7 @@ const footerLinks = {
 
 export function FooterSection() {
   return (
-    <footer className="bg-background">
+    <footer className="overflow-x-clip bg-background">
       {/* Main Footer Content */}
       <div className="border-t border-border px-6 py-16 md:px-12 md:py-20 lg:px-20">
         <div className="grid grid-cols-2 gap-12 md:grid-cols-4 lg:grid-cols-5">
@@ -98,13 +99,7 @@ export function FooterSection() {
 
       {/* Bottom Bar */}
       <div className="border-t border-border px-6 py-6 md:px-12 lg:px-20">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-xs text-muted-foreground">
-            2026 VUELTA. Todos los derechos reservados.
-          </p>
-
-          
-
+        <div className="flex flex-col items-center justify-end gap-4 md:flex-row">
           {/* Social Links */}
           <div className="flex items-center gap-4">
             <Link
@@ -128,6 +123,8 @@ export function FooterSection() {
           </div>
         </div>
       </div>
+
+      <FooterWordmark />
     </footer>
   );
 }
