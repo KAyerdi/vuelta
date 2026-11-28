@@ -65,8 +65,8 @@ export function PhilosophySection() {
               className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
               style={{ opacity: titleOpacity }}
             >
-              <h2 className="text-[12vw] font-medium leading-[0.95] tracking-tighter text-foreground md:text-[10vw] lg:text-[8vw] text-center px-6">
-                El problema.
+              <h2 className="max-w-[14ch] px-6 text-center text-[clamp(2.2rem,5.5vw,4.75rem)] font-medium leading-[0.95] tracking-tighter text-foreground">
+                Matcheamos el camión con la empresa
               </h2>
             </div>
 

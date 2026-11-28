@@ -136,7 +136,7 @@ export function HeroSection() {
               
               {/* Overlay Text - Fades out first */}
               <div 
-                className="absolute inset-0 flex items-end overflow-hidden"
+                className="pointer-events-none absolute inset-0 flex items-end overflow-hidden"
                 style={{ opacity: textOpacity }}
               >
                 <h1 className="w-full text-[22vw] font-medium leading-[0.8] tracking-[0.06em] text-white">

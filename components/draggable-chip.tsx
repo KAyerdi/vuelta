@@ -44,11 +44,13 @@ export function DraggableChip({ children, className, depth = 16 }: DraggableChip
   }, [depth]);
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
     const s = state.current;
     s.dragging = true;
     s.startX = e.clientX;
     s.startY = e.clientY;
     e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.style.zIndex = "40";
     e.currentTarget.style.transition = "transform 0.12s ease-out";
     apply();
   };
@@ -67,6 +69,7 @@ export function DraggableChip({ children, className, depth = 16 }: DraggableChip
     s.dragging = false;
     s.dx = 0;
     s.dy = 0;
+    e.currentTarget.style.zIndex = "";
     e.currentTarget.style.transition = SPRING;
     apply();
   };
