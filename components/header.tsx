@@ -27,7 +27,7 @@ export function Header() {
     >
       <div className="flex items-center justify-between transition-all duration-300 px-2 pl-5 py-2">
         {/* Logo */}
-        <Link href="#" aria-label="Vuelta, inicio" className={`transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>
+        <Link href="#" aria-label="Vuelta, inicio" className={`flex items-center transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>
           <VueltaLogo />
         </Link>
 

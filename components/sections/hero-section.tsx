@@ -84,7 +84,7 @@ export function HeroSection() {
           {/* Bento Grid Container */}
           <div 
             className="relative flex h-full w-full items-stretch justify-center"
-            style={{ gap: `${gap}px`, padding: `${imageProgress * 16}px`, paddingBottom: `${60 + (imageProgress * 40)}px`, transform: "translateY(48px)" }}
+            style={{ gap: `${gap}px`, padding: `${imageProgress * 16}px`, paddingBottom: `${imageProgress * 100}px` }}
           >
             
             {/* Left Column */}
