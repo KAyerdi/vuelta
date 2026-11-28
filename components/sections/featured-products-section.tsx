@@ -132,7 +132,7 @@ export function FeaturedProductsSection() {
           return (
             <div
               key={slide.kind === "title" ? slide.text : slide.src}
-              className="absolute inset-0 flex items-center justify-center px-6"
+              className="absolute inset-x-0 top-24 bottom-6 flex items-center justify-center px-6"
               style={{
                 opacity,
                 transform: `translate3d(${shift}%, 0, 0)`,
@@ -150,10 +150,15 @@ export function FeaturedProductsSection() {
                     alt={slide.alt}
                     width={slide.frame === "phone" ? 780 : 1600}
                     height={slide.frame === "phone" ? 1688 : 1000}
+                    style={{
+                      height: "auto",
+                      width: slide.frame === "phone" ? "auto" : "min(92vw, 1080px)",
+                      maxHeight: "calc(100vh - 15rem)",
+                    }}
                     className={
                       slide.frame === "phone"
-                        ? "h-[min(68vh,740px)] w-auto rounded-[1.6rem] object-contain shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
-                        : "h-auto max-h-[62vh] w-[min(92vw,1080px)] rounded-xl object-contain shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+                        ? "rounded-[1.6rem] object-contain shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+                        : "rounded-xl object-contain shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
                     }
                   />
                   <figcaption className="mt-5 max-w-md text-center text-sm leading-snug text-white/75 md:text-base">

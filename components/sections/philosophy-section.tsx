@@ -128,7 +128,7 @@ export function PhilosophySection() {
           <p className="text-xs uppercase tracking-widest text-muted-foreground">
             Y cuesta caro
           </p>
-          <p className="mt-8 leading-relaxed text-muted-foreground text-3xl text-center">
+          <p className="mx-auto mt-8 max-w-3xl leading-relaxed text-muted-foreground text-2xl text-center md:text-3xl">
             El 65% de los transportistas encuestados dice que vuelve vacío siempre o casi siempre.
             Cerca de 1 millón de camiones con granos entraron al Gran Rosario en seis meses.
             El problema no es solamente que los camiones vuelvan vacíos. Es que las oportunidades de conectar esos viajes con nuevas cargas no se detectan a tiempo.
