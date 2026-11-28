@@ -9,15 +9,15 @@ const opportunityCards = [
   {
     src: "/images/tagline/viaje-atardecer.png",
     alt: "Semirremolque blanco en la ruta al atardecer",
-    width: 1024,
-    height: 481,
+    width: 1020,
+    height: 480,
     text: "65 % de los transportistas encuestados dice que vuelve vacío siempre o casi siempre",
   },
   {
     src: "/images/tagline/puerto-granos.png",
     alt: "Camiones con granos rumbo a los silos del puerto",
-    width: 1024,
-    height: 477,
+    width: 1016,
+    height: 476,
     text: "Cerca de 1 millón de camiones con granos entraron al Gran Rosario en seis meses.",
   },
 ];
