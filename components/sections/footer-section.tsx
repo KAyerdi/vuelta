@@ -6,10 +6,10 @@ import { VueltaLogo } from "@/components/vuelta-logo";
 
 const footerLinks = {
   explore: [
-    { label: "Productos", href: "#products" },
+    { label: "El problema", href: "#products" },
     { label: "Tecnología", href: "#technology" },
     { label: "Galería", href: "#gallery" },
-    { label: "Accesorios", href: "#accessories" },
+    { label: "Así se ve", href: "#accessories" },
   ],
   about: [
     { label: "Nuestra historia", href: "#" },

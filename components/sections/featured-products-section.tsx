@@ -1,85 +1,169 @@
 "use client";
 
-import { FadeImage } from "@/components/fade-image";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
-const features = [
+type TitleSlide = { kind: "title"; text: string };
+type ImageSlide = {
+  kind: "image";
+  src: string;
+  alt: string;
+  description: string;
+  from: "left" | "right";
+  frame: "phone" | "desktop";
+};
+type Slide = TitleSlide | ImageSlide;
+
+const slides: Slide[] = [
+  { kind: "title", text: "¿CÓMO OPERA EL CAMIONERO?" },
   {
-    title: "Control inteligente de temperatura",
-    description: "Innovación",
-    image: "/images/d18fe616-5596-4559-90f5-a90f5397d0d8.png",
+    kind: "image",
+    src: "/images/opera/camionero-viaje.jpg",
+    alt: "Inicio de la app con la carga de vuelta Córdoba a Rosario",
+    description: "Martín descarga en Rosario. VUELTA le muestra una carga hacia Córdoba, con los kilómetros extra y cuánto gana de más.",
+    from: "left",
+    frame: "phone",
   },
   {
-    title: "Estructura de carbono ultraliviana",
-    description: "Rendimiento",
-    image: "/images/e26fa9c3-966d-4966-94a4-954a1e511c1c.png",
+    kind: "image",
+    src: "/images/opera/camionero-perfil.jpg",
+    alt: "Perfil del camionero con el viaje en curso y sus zonas disponibles",
+    description: "Publica su viaje y su camión: disponibilidad, capacidad y las cargas que acepta.",
+    from: "right",
+    frame: "phone",
   },
   {
-    title: "Diseño resistente al clima",
-    description: "Durabilidad",
-    image: "/images/car.jpg",
+    kind: "image",
+    src: "/images/opera/camionero-corredor.jpg",
+    alt: "Corredor Rosario Córdoba con la carga de retorno y el viaje en tránsito",
+    description: "Ve el corredor y la carga de retorno. VUELTA facilita, no confirma sola.",
+    from: "left",
+    frame: "phone",
   },
   {
-    title: "GPS integrado",
-    description: "Navegación",
-    image: "/images/204cee22-9e85-49e8-9303-1d309af626b0.png",
+    kind: "image",
+    src: "/images/opera/camionero-ubicacion.jpg",
+    alt: "Formulario para agregar la ubicación y la capacidad libre del camión",
+    description: "Indica dónde está el camión, hacia dónde vuelve y la capacidad libre.",
+    from: "right",
+    frame: "phone",
+  },
+  { kind: "title", text: "¿CÓMO OPERA LA EMPRESA?" },
+  {
+    kind: "image",
+    src: "/images/opera/empresa-carga.jpg",
+    alt: "Pantalla para editar una carga y ver transportistas compatibles",
+    description: "La empresa publica lo que necesita mover y ve los transportistas compatibles.",
+    from: "left",
+    frame: "desktop",
   },
   {
-    title: "Linterna LED integrada",
-    description: "Visibilidad",
-    image: "/images/led-flashlight-bottle.png",
+    kind: "image",
+    src: "/images/opera/empresa-datos.jpg",
+    alt: "Datos fijos de la empresa, plantas y contacto operativo",
+    description: "Deja los datos de la empresa, las plantas y el contacto operativo.",
+    from: "right",
+    frame: "desktop",
   },
   {
-    title: "Tecnología de autocalentado",
-    description: "Confort",
-    image: "/images/heating-campfire.png",
+    kind: "image",
+    src: "/images/opera/empresa-operacion.jpg",
+    alt: "Operación con cargas activas y eficiencia de retorno",
+    description: "Cada oportunidad muestra empresa, producto, kilómetros extra, horarios y rentabilidad estimada.",
+    from: "left",
+    frame: "desktop",
   },
 ];
 
 export function FeaturedProductsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const update = () => {
+      const section = sectionRef.current;
+      if (!section || reduced) return;
+      const travel = section.offsetHeight - window.innerHeight;
+      const progress =
+        travel <= 0 ? 0 : Math.min(1, Math.max(0, -section.getBoundingClientRect().top / travel));
+      setActive(progress * (slides.length - 1));
+    };
+
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <section id="technology" className="bg-background">
-      {/* Section Title */}
-      <div className="px-6 py-20 text-center md:px-12 md:py-28 lg:px-20 lg:py-32 lg:pb-20">
-        <h2 className="text-3xl font-medium tracking-tight text-foreground md:text-4xl lg:text-5xl">
-          Hecho para la excelencia.
-          <br />
-          Diseñado para la aventura.
-        </h2>
-        <p className="mx-auto mt-6 max-w-md text-sm text-muted-foreground">
-          Tecnología
-        </p>
-      </div>
+    <section
+      id="opera"
+      ref={sectionRef}
+      className="relative bg-black"
+      style={{ height: `${slides.length * 100}vh` }}
+    >
+      <div className="sticky top-0 h-screen overflow-hidden bg-black">
+        <div className="absolute inset-0 bg-black/80" />
 
-      {/* Features Grid */}
-      <div className="grid grid-cols-1 gap-4 px-6 pb-20 md:grid-cols-3 md:px-12 lg:px-20">
-        {features.map((feature) => (
-          <div key={feature.title} className="group">
-            {/* Image */}
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <FadeImage
-                src={feature.image || "/placeholder.svg"}
-                alt={feature.title}
-                fill
-                className="object-cover group-hover:scale-105"
-              />
+        {slides.map((slide, index) => {
+          const delta = index - active;
+          const distance = Math.abs(delta);
+          const opacity = Math.max(0, 1 - distance * 1.2);
+          if (opacity <= 0) return null;
+
+          const fromLeft = slide.kind === "image" && slide.from === "left";
+          const shift = slide.kind === "title" ? 0 : delta * (fromLeft ? -1 : 1) * 105;
+
+          return (
+            <div
+              key={slide.kind === "title" ? slide.text : slide.src}
+              className="absolute inset-0 flex items-center justify-center px-6"
+              style={{
+                opacity,
+                transform: `translate3d(${shift}%, 0, 0)`,
+                zIndex: Math.round(20 - distance * 10),
+              }}
+            >
+              {slide.kind === "title" ? (
+                <h2 className="max-w-4xl text-center text-[clamp(2.4rem,6.5vw,5.75rem)] font-medium leading-[0.95] tracking-tight text-white">
+                  {slide.text}
+                </h2>
+              ) : (
+                <figure className="flex flex-col items-center">
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    width={slide.frame === "phone" ? 780 : 1600}
+                    height={slide.frame === "phone" ? 1688 : 1000}
+                    className={
+                      slide.frame === "phone"
+                        ? "h-[min(68vh,740px)] w-auto rounded-[1.6rem] object-contain shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+                        : "h-auto max-h-[62vh] w-[min(92vw,1080px)] rounded-xl object-contain shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+                    }
+                  />
+                  <figcaption className="mt-5 max-w-md text-center text-sm leading-snug text-white/75 md:text-base">
+                    {slide.description}
+                  </figcaption>
+                </figure>
+              )}
             </div>
-
-            {/* Content */}
-            <div className="py-6">
-              <p className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">
-                {feature.description}
-              </p>
-              <h3 className="text-foreground text-xl font-semibold">
-                {feature.title}
-              </h3>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* CTA Link */}
-      <div className="flex justify-center px-6 pb-28 md:px-12 lg:px-20">
-        
+          );
+        })}
       </div>
     </section>
   );

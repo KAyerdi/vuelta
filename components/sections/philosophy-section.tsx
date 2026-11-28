@@ -66,7 +66,7 @@ export function PhilosophySection() {
               style={{ opacity: titleOpacity }}
             >
               <h2 className="text-[12vw] font-medium leading-[0.95] tracking-tighter text-foreground md:text-[10vw] lg:text-[8vw] text-center px-6">
-                Conocé Alpine y Forest.
+                El problema.
               </h2>
             </div>
 
@@ -83,14 +83,14 @@ export function PhilosophySection() {
                 }}
               >
                 <Image
-                  src="/images/product-backpack.png"
-                  alt="Mochila V1 Expedition en un entorno alpino"
+                  src="/images/hero-camion-2.jpg"
+                  alt="Camión en la ruta, de vuelta sin carga"
                   fill
                   className="object-cover"
                 />
                 <div className="absolute bottom-6 left-6">
                   <span className="backdrop-blur-md px-4 py-2 text-sm font-medium rounded-full bg-[rgba(255,255,255,0.2)] text-white">
-                    Alpine $299
+                    65% vuelve vacío
                   </span>
                 </div>
               </div>
@@ -106,14 +106,14 @@ export function PhilosophySection() {
                 }}
               >
                 <Image
-                  src="/images/02cdc426-dff4-4dff-b131-1b134c3699b5.png"
-                  alt="Taza térmica V1 en el bosque"
+                  src="/images/hero-planta-1.jpg"
+                  alt="Planta de acopio con camiones de granos"
                   fill
                   className="object-cover"
                 />
                 <div className="absolute bottom-6 left-6">
                   <span className="backdrop-blur-md px-4 py-2 text-sm font-medium rounded-full bg-[rgba(255,255,255,0.2)] text-white">
-                    Forest $199
+                    Cerca de 1 millón
                   </span>
                 </div>
               </div>
@@ -126,11 +126,18 @@ export function PhilosophySection() {
       <div className="px-6 py-20 md:px-12 md:py-28 lg:px-20 lg:py-36 lg:pb-14">
         <div className="text-center">
           <p className="text-xs uppercase tracking-widest text-muted-foreground">
-            Primera generación
+            Y cuesta caro
           </p>
           <p className="mt-8 leading-relaxed text-muted-foreground text-3xl text-center">
-            Alpine y Forest son accesorios de alta tecnología para el aire libre, pensados para quienes salen a explorar.
-            Livianos, resistentes y preparados para condiciones extremas.
+            El 65% de los transportistas encuestados dice que vuelve vacío siempre o casi siempre.
+            Cerca de 1 millón de camiones con granos entraron al Gran Rosario en seis meses.
+            El problema no es solamente que los camiones vuelvan vacíos. Es que las oportunidades de conectar esos viajes con nuevas cargas no se detectan a tiempo.
+          </p>
+          <p className="mx-auto mt-10 max-w-3xl text-xl leading-relaxed text-foreground">
+            VUELTA conecta viajes con cargas. El transportista publica su viaje y su camión. La empresa publica lo que necesita mover.
+          </p>
+          <p className="mt-6 text-xs text-muted-foreground">
+            Fuentes: encuesta a 418 transportistas y datos del Gran Rosario.
           </p>
         </div>
       </div>

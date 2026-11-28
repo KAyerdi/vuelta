@@ -64,7 +64,7 @@ export function Header() {
             href="#products"
             className={`text-sm transition-colors ${onPhoto ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
           >
-            Productos
+            El problema
           </Link>
           <Link
             href="#technology"
@@ -82,7 +82,7 @@ export function Header() {
             href="#accessories"
             className={`text-sm transition-colors ${onPhoto ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
           >
-            Accesorios
+            Así se ve
           </Link>
         </nav>
 
@@ -117,7 +117,7 @@ export function Header() {
             className="rounded-xl px-3 py-2.5 text-base text-foreground"
             onClick={() => setIsMenuOpen(false)}
           >
-            Productos
+            El problema
           </Link>
           <Link
             href="#technology"
@@ -138,7 +138,7 @@ export function Header() {
             className="rounded-xl px-3 py-2.5 text-base text-foreground"
             onClick={() => setIsMenuOpen(false)}
           >
-            Accesorios
+            Así se ve
           </Link>
           <Link
             href="#reserve"

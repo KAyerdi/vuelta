@@ -1,10 +1,10 @@
 "use client";
 
 const specs = [
-  { label: "Peso", value: "400 g" },
-  { label: "Capacidad", value: "0,5 L - 2 L" },
-  { label: "Armado", value: "2 min" },
-  { label: "Tamaño plegado", value: "30 x 15 cm" },
+  { label: "Comisión por operación", value: "Si él gana" },
+  { label: "Suscripción B2B", value: "Empresas" },
+  { label: "Kilómetros vacíos", value: "Menos" },
+  { label: "Ingresos nuevos", value: "Más carga" },
 ];
 
 export function EditorialSection() {

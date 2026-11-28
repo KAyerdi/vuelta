@@ -12,14 +12,11 @@ export function GallerySection() {
   const lastScrollRef = useRef(0);
 
   const images = [
-    { src: "/images/bottle-bike.png", alt: "Botella térmica en la bicicleta" },
-    { src: "/images/bottle-lake.png", alt: "Botella térmica junto al lago" },
-    { src: "/images/bottle-water.png", alt: "Botella térmica en el agua" },
-    { src: "/images/bottle-stream.png", alt: "Botella térmica junto al arroyo" },
-    { src: "/images/bottle-fire.png", alt: "Botella térmica junto al fuego" },
-    { src: "/images/bottle-snow.png", alt: "Botella térmica en la nieve" },
-    { src: "/images/bottle-mountain.png", alt: "Botella térmica en la montaña" },
-    { src: "/images/bottle-canyon.png", alt: "Botella térmica en el cañón" },
+    { src: "/images/hero-camion-1.jpg", alt: "Camión azul en la ruta de montaña" },
+    { src: "/images/hero-camion-2.jpg", alt: "Camión en el corredor entre campos" },
+    { src: "/images/hero-planta-1.jpg", alt: "Planta de acopio con camiones" },
+    { src: "/images/hero-camion-3.jpg", alt: "Camión junto a silos" },
+    { src: "/images/hero-planta-2.jpg", alt: "Silos de granos junto a la ruta" },
   ];
 
   // Calculate section height based on content width

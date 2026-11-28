@@ -128,7 +128,7 @@ export function HeroSection() {
             >
               <Image
                 src="/images/hero-camion-1.jpg"
-                alt="Camión de carga al atardecer en la ruta"
+                alt="Camión azul con semirremolque en una ruta de montaña"
                 fill
                 className="object-cover"
                 priority
@@ -197,10 +197,11 @@ export function HeroSection() {
 
       {/* Tagline Section */}
       <div className="px-6 pt-32 pb-28 md:pt-48 md:px-12 md:pb-36 lg:px-20 lg:pt-56 lg:pb-44">
-        <p className="mx-auto max-w-2xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
-          Liviana, resistente
-          <br />
-          y lista para la aventura.
+        <p className="mx-auto max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
+          Cada viaje tiene otra oportunidad.
+        </p>
+        <p className="mx-auto mt-4 text-center text-sm tracking-wide text-muted-foreground md:text-base">
+          Logistics Intelligence & Route Optimization.
         </p>
       </div>
     </section>

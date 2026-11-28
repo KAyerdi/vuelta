@@ -5,45 +5,21 @@ import { FadeImage } from "@/components/fade-image";
 const accessories = [
   {
     id: 1,
-    name: "Base de carga inalámbrica",
-    description: "Base de inducción para cargar sin esfuerzo",
-    price: "$89",
-    image: "/images/accessory-charger.png",
+    name: "1. Viaje del transportista",
+    description: "Córdoba → Rosario. Disponible en Rosario.",
+    image: "/images/opera/camionero-perfil.jpg",
   },
   {
     id: 2,
-    name: "Funda de silicona protectora",
-    description: "Funda texturada para más agarre y durabilidad",
-    price: "$45",
-    image: "/images/accessory-sleeve.png",
+    name: "2. Oportunidad recomendada",
+    description: "Rosario → Córdoba. Carga general, +120 km, rentabilidad positiva.",
+    image: "/images/opera/camionero-viaje.jpg",
   },
   {
     id: 3,
-    name: "Soporte de carbono para bicicleta",
-    description: "Sistema de montaje ultraliviano para pedalear",
-    price: "$129",
-    image: "/images/accessory-bike-mount.png",
-  },
-  {
-    id: 4,
-    name: "Correa premium",
-    description: "Correa regulable con broches de liberación rápida",
-    price: "$39",
-    image: "/images/accessory-strap.png",
-  },
-  {
-    id: 5,
-    name: "Sistema de mosquetón",
-    description: "Enganche seguro para llevarla sin usar las manos",
-    price: "$29",
-    image: "/images/accessory-carabiner.png",
-  },
-  {
-    id: 6,
-    name: "Base con parlante Bluetooth",
-    description: "Base de audio de alta fidelidad con agarre estable",
-    price: "$149",
-    image: "/images/accessory-speaker-base.png",
+    name: "3. Vista web de la empresa",
+    description: "Transportista compatible. La empresa coordina. VUELTA no confirma sola.",
+    image: "/images/opera/empresa-carga.jpg",
   },
 ];
 
@@ -53,7 +29,7 @@ export function CollectionSection() {
       {/* Section Title */}
       <div className="px-6 py-20 md:px-12 lg:px-20 md:py-10">
         <h2 className="text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-          Accesorios esenciales
+          Así se ve.
         </h2>
       </div>
 
@@ -64,30 +40,23 @@ export function CollectionSection() {
           {accessories.map((accessory) => (
             <div key={accessory.id} className="group flex-shrink-0 w-[75vw] snap-center">
               {/* Image */}
-              <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-secondary">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-secondary">
                 <FadeImage
                   src={accessory.image || "/placeholder.svg"}
                   alt={accessory.name}
                   fill
-                  className="object-cover group-hover:scale-105"
+                  className="object-contain group-hover:scale-105"
                 />
               </div>
 
               {/* Content */}
               <div className="py-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-medium leading-snug text-foreground">
-                      {accessory.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {accessory.description}
-                    </p>
-                  </div>
-                  <span className="text-lg font-medium text-foreground">
-                    {accessory.price}
-                  </span>
-                </div>
+                <h3 className="text-lg font-medium leading-snug text-foreground">
+                  {accessory.name}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {accessory.description}
+                </p>
               </div>
             </div>
           ))}
@@ -98,30 +67,23 @@ export function CollectionSection() {
           {accessories.map((accessory) => (
             <div key={accessory.id} className="group">
               {/* Image */}
-              <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-secondary">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-secondary">
                 <FadeImage
                   src={accessory.image || "/placeholder.svg"}
                   alt={accessory.name}
                   fill
-                  className="object-cover group-hover:scale-105"
+                  className="object-contain group-hover:scale-105"
                 />
               </div>
 
               {/* Content */}
               <div className="py-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-medium leading-snug text-foreground">
-                      {accessory.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {accessory.description}
-                    </p>
-                  </div>
-                  <span className="font-medium text-foreground text-2xl">
-                    {accessory.price}
-                  </span>
-                </div>
+                <h3 className="text-lg font-medium leading-snug text-foreground">
+                  {accessory.name}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {accessory.description}
+                </p>
               </div>
             </div>
           ))}
