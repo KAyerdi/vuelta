@@ -103,17 +103,20 @@ export function TechnologySection() {
       alt: "Camión en la ruta, de camino a destino",
     },
     {
-      text: "3. Técnica: tipo de camión, habilitaciones y compatibilidad con la carga anterior. Filtro excluyente.",
-      src: "/images/hero-camion-1.jpg",
-      alt: "Semirremolque azul, el tipo de camión",
+      text: "3. Técnica: tipo de camión, habilitaciones y compatibilidad con la carga anterior. Filtro excluyente. Capacidad: peso y volumen.",
+      photos: [
+        {
+          src: "/images/hero-camion-1.jpg",
+          alt: "Semirremolque azul, el tipo de camión",
+        },
+        {
+          src: "/images/hero-cards/cuesta-foto.jpg",
+          alt: "Acoplado cargado con cajas y pallets",
+        },
+      ],
     },
     {
-      text: "4. Capacidad: peso y volumen.",
-      src: "/images/hero-cards/cuesta-foto.jpg",
-      alt: "Acoplado cargado con cajas y pallets",
-    },
-    {
-      text: "5. Económica: flete menos combustible, peajes y kilómetros extra. Solo sobrevive lo rentable.",
+      text: "4. Económica: flete menos combustible, peajes y kilómetros extra. Solo sobrevive lo rentable.",
       src: "/images/hero-cards/millon-foto.jpg",
       alt: "Camiones con granos en el corredor hacia el puerto",
     },
@@ -316,20 +319,27 @@ export function TechnologySection() {
 
         {/* Text Content */}
         <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-8 md:gap-10">
-          {criteria.map((item) => (
+          {criteria.map((item) => {
+            const photos = "photos" in item ? item.photos : [{ src: item.src, alt: item.alt }];
+            return (
             <article key={item.text} className="grid items-center gap-5 md:grid-cols-[17rem_1fr] md:gap-8">
-              <div className="overflow-hidden rounded-2xl bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={900}
-                  height={600}
-                  className="h-52 w-full object-cover md:h-44"
-                />
+              <div className={photos.length > 1 ? "flex flex-col gap-3" : undefined}>
+                {photos.map((photo) => (
+                  <div key={photo.src} className="overflow-hidden rounded-2xl bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={900}
+                      height={600}
+                      className="h-52 w-full object-cover md:h-44"
+                    />
+                  </div>
+                ))}
               </div>
               <ScrollRevealText text={item.text} />
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

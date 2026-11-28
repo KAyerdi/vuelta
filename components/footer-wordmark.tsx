@@ -57,7 +57,8 @@ export function FooterWordmark() {
         return total - tracking
       }
 
-      const fontSize = ((width * 0.98) / measure(100)) * 100
+      const fitted = ((width * 0.98) / measure(100)) * 100
+      const fontSize = Math.min(fitted, width * 0.11)
       probe.font = `500 ${fontSize}px ${fontFamily}`
       const sample = probe.measureText("V")
       const ascent = sample.actualBoundingBoxAscent || fontSize * 0.72

@@ -2,9 +2,22 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { HeroFloatingChips } from "@/components/hero-floating-chips";
-
 const word = "VUELTA";
+
+const opportunityCards = [
+  {
+    src: "/images/tagline/viaje-atardecer.png",
+    alt: "Semirremolque blanco en la ruta al atardecer",
+    width: 1024,
+    height: 481,
+  },
+  {
+    src: "/images/tagline/puerto-granos.png",
+    alt: "Camiones con granos rumbo a los silos del puerto",
+    width: 1024,
+    height: 477,
+  },
+];
 
 const sideImages = [
   {
@@ -77,6 +90,7 @@ export function HeroSection() {
   const sideTranslateY = -(imageProgress * 15); // Move up by 15% when fully expanded
 
   return (
+    <>
     <section ref={sectionRef} className="relative bg-background">
       {/* Sticky container for scroll animation */}
       <div className="sticky top-0 h-screen overflow-hidden">
@@ -156,7 +170,6 @@ export function HeroSection() {
                 </h1>
               </div>
 
-              <HeroFloatingChips opacity={textOpacity} />
             </div>
 
             {/* Right Column */}
@@ -194,16 +207,41 @@ export function HeroSection() {
 
       {/* Scroll space to enable animation */}
       <div className="h-[200vh]" />
+    </section>
 
-      {/* Tagline Section */}
-      <div className="px-6 pt-32 pb-28 md:pt-48 md:px-12 md:pb-36 lg:px-20 lg:pt-56 lg:pb-44">
+    <section className="relative z-10 bg-background px-6 pt-16 pb-28 md:px-12 md:pt-24 md:pb-36 lg:px-20 lg:pb-44">
         <p className="mx-auto max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
           Cada viaje tiene otra oportunidad.
         </p>
         <p className="mx-auto mt-4 text-center text-sm tracking-wide text-muted-foreground md:text-base">
           Logistics Intelligence & Route Optimization.
         </p>
-      </div>
+
+        <div className="mx-auto mt-16 max-w-6xl md:mt-24">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+            {opportunityCards.map((card) => (
+              <div key={card.src} className="overflow-hidden rounded-2xl">
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 overflow-hidden rounded-2xl md:mt-5">
+            <Image
+              src="/images/tagline/carga-deposito.jpg"
+              alt="Acoplado cargado con cajas junto al depósito"
+              width={973}
+              height={1024}
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
     </section>
+    </>
   );
 }

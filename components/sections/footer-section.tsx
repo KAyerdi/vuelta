@@ -29,8 +29,8 @@ export function FooterSection() {
   return (
     <footer className="overflow-x-clip bg-background">
       {/* Main Footer Content */}
-      <div className="border-t border-border px-6 py-16 md:px-12 md:py-20 lg:px-20">
-        <div className="grid grid-cols-2 gap-12 md:grid-cols-4 lg:grid-cols-5">
+      <div className="border-t border-border px-6 py-8 md:px-12 md:py-10 lg:px-20">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1 lg:col-span-2">
             <Link href="/" aria-label="Vuelta, inicio" className="text-foreground">
@@ -98,7 +98,7 @@ export function FooterSection() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-border px-6 py-6 md:px-12 lg:px-20">
+      <div className="border-t border-border px-6 py-3 md:px-12 lg:px-20">
         <div className="flex flex-col items-center justify-end gap-4 md:flex-row">
           {/* Social Links */}
           <div className="flex items-center gap-4">
