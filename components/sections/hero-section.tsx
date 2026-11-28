@@ -42,7 +42,7 @@ function AppLine() {
   useEffect(() => {
     const el = lineRef.current;
     if (!el) return;
-    const letters = el.querySelectorAll("span");
+    const letters = el.querySelectorAll(".app-letter");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       gsap.set(letters, { opacity: 1, y: 0 });
@@ -75,9 +75,16 @@ function AppLine() {
       ref={lineRef}
       className="mx-auto mt-8 max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:mt-10 md:text-3xl lg:text-[2.5rem] lg:leading-snug"
     >
-      {appLine.split("").map((char, index) => (
-        <span key={index} className="inline-block whitespace-pre">
-          {char}
+      {appLine.split(" ").map((word, wordIndex, words) => (
+        <span key={wordIndex}>
+          <span className="inline-block whitespace-nowrap">
+            {word.split("").map((char, charIndex) => (
+              <span key={charIndex} className="app-letter inline-block">
+                {char}
+              </span>
+            ))}
+          </span>
+          {wordIndex < words.length - 1 ? " " : ""}
         </span>
       ))}
     </p>
@@ -294,7 +301,7 @@ export function HeroSection() {
                 alt={thirdCard.alt}
                 width={thirdCard.width}
                 height={thirdCard.height}
-                className="h-auto w-full"
+                className="h-64 w-full object-cover object-center md:h-[22rem] lg:h-[26rem]"
               />
             </div>
             <p className={cardCaptionClass}>{thirdCard.text}</p>
@@ -302,13 +309,13 @@ export function HeroSection() {
 
           <h1
             ref={wordRef}
-            className="mt-20 w-full overflow-hidden text-center text-[18vw] font-medium leading-[0.8] tracking-[0.06em] text-foreground md:mt-28 md:text-[14vw]"
+            className="mt-20 w-full overflow-hidden text-center text-[18vw] font-medium leading-[0.8] tracking-[0.06em] text-black md:mt-28 md:text-[14vw]"
           >
             {word.split("").map((letter, index) => (
               <span
                 key={index}
-                className={`inline-block text-foreground opacity-0 ${wordVisible ? "animate-[slideUp_0.8s_ease-out_forwards]" : "translate-y-full"}`}
-                style={{ animationDelay: wordVisible ? `${index * 0.08}s` : undefined }}
+                className={`inline-block text-black opacity-0 ${wordVisible ? "animate-[slideUp_0.8s_ease-out_forwards]" : "translate-y-full"}`}
+                style={{ color: "#000000", animationDelay: wordVisible ? `${index * 0.08}s` : undefined }}
               >
                 {letter}
               </span>
