@@ -164,12 +164,6 @@ export function TechnologySection() {
       src: "/images/opera/empresa-datos.jpg",
       alt: "Datos de la empresa en la plataforma de VUELTA",
     },
-    {
-      title: "Cliente que paga",
-      text: "Empresas.",
-      src: "/images/match-camion.jpg",
-      alt: "Camión en el playón, junto a la oficina de la empresa",
-    },
   ];
 
   useEffect(() => {
@@ -375,7 +369,7 @@ export function TechnologySection() {
             <h3 className="text-center text-4xl font-medium tracking-tight text-foreground md:text-5xl lg:text-6xl">
               Modelo de negocio
             </h3>
-            <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 md:grid-cols-3 md:gap-8">
+            <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-12 md:mt-16 md:grid-cols-2 md:gap-8">
               {businessCards.map((card) => (
                 <article key={card.title}>
                   <div className="overflow-hidden rounded-2xl bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
