@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-function ScrollRevealText({ text }: { text: string }) {
+function ScrollRevealText({ text, className }: { text: string; className?: string }) {
   const containerRef = useRef<HTMLParagraphElement>(null);
   const [progress, setProgress] = useState(0);
 
@@ -36,7 +36,7 @@ function ScrollRevealText({ text }: { text: string }) {
   return (
     <p
       ref={containerRef}
-      className="text-3xl font-semibold leading-snug md:text-4xl lg:text-5xl"
+      className={className ?? "text-2xl font-semibold leading-snug md:text-3xl lg:text-4xl"}
     >
       {words.map((word, index) => {
         const wordProgress = index / words.length;
@@ -91,7 +91,33 @@ export function TechnologySection() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [textProgress, setTextProgress] = useState(0);
   
-  const descriptionText = "No esperamos a que el camión esté vacío: estimamos cuándo y dónde va a quedar libre, y buscamos la carga antes. Geográfica: cuánto se desvía y si la carga lo acerca a destino. Temporal: si llega a tiempo a cargar y a entregar. Técnica: tipo de camión, habilitaciones y compatibilidad con la carga anterior. Es un filtro excluyente. Capacidad: peso y volumen. Económica: flete menos combustible, peajes y kilómetros extra. Solo sobrevive lo rentable. Con eso armamos un ranking.";
+  const criteria = [
+    {
+      text: "1. Geográfica: cuánto se desvía el camión y si la carga lo acerca a su destino.",
+      src: "/images/hero-cards/matching-laptop.jpg",
+      alt: "Mapa del recorrido Buenos Aires a Córdoba en la notebook",
+    },
+    {
+      text: "2. Temporal: si llega a tiempo a cargar y a entregar.",
+      src: "/images/hero-cards/problema-foto.jpg",
+      alt: "Camión en la ruta, de camino a destino",
+    },
+    {
+      text: "3. Técnica: tipo de camión, habilitaciones y compatibilidad con la carga anterior. Filtro excluyente.",
+      src: "/images/hero-camion-1.jpg",
+      alt: "Semirremolque azul, el tipo de camión",
+    },
+    {
+      text: "4. Capacidad: peso y volumen.",
+      src: "/images/hero-cards/cuesta-foto.jpg",
+      alt: "Acoplado cargado con cajas y pallets",
+    },
+    {
+      text: "5. Económica: flete menos combustible, peajes y kilómetros extra. Solo sobrevive lo rentable.",
+      src: "/images/hero-cards/millon-foto.jpg",
+      alt: "Camiones con granos en el corredor hacia el puerto",
+    },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -289,8 +315,21 @@ export function TechnologySection() {
         
 
         {/* Text Content */}
-        <div className="relative z-10 mx-auto max-w-4xl">
-          <ScrollRevealText text={descriptionText} />
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-8 md:gap-10">
+          {criteria.map((item) => (
+            <article key={item.text} className="grid items-center gap-5 md:grid-cols-[17rem_1fr] md:gap-8">
+              <div className="overflow-hidden rounded-2xl bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={900}
+                  height={600}
+                  className="h-52 w-full object-cover md:h-44"
+                />
+              </div>
+              <ScrollRevealText text={item.text} />
+            </article>
+          ))}
         </div>
       </div>
     </section>

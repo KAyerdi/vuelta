@@ -44,33 +44,36 @@ export function DraggableChip({ children, className, depth = 16 }: DraggableChip
   }, [depth]);
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    e.preventDefault();
     const s = state.current;
+    const el = e.currentTarget;
     s.dragging = true;
     s.startX = e.clientX;
     s.startY = e.clientY;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    e.currentTarget.style.zIndex = "40";
-    e.currentTarget.style.transition = "transform 0.12s ease-out";
-    apply();
-  };
+    el.setPointerCapture(e.pointerId);
+    el.style.zIndex = "40";
+    el.style.transition = "none";
 
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const s = state.current;
-    if (!s.dragging) return;
-    s.dx = e.clientX - s.startX;
-    s.dy = e.clientY - s.startY;
-    apply();
-  };
-
-  const release = (e: PointerEvent<HTMLDivElement>) => {
-    const s = state.current;
-    if (!s.dragging) return;
-    s.dragging = false;
-    s.dx = 0;
-    s.dy = 0;
-    e.currentTarget.style.zIndex = "";
-    e.currentTarget.style.transition = SPRING;
+    const move = (ev: globalThis.PointerEvent) => {
+      if (!state.current.dragging) return;
+      state.current.dx = ev.clientX - state.current.startX;
+      state.current.dy = ev.clientY - state.current.startY;
+      apply();
+    };
+    const up = () => {
+      if (!state.current.dragging) return;
+      state.current.dragging = false;
+      state.current.dx = 0;
+      state.current.dy = 0;
+      el.style.zIndex = "";
+      el.style.transition = SPRING;
+      apply();
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
     apply();
   };
 
@@ -78,9 +81,6 @@ export function DraggableChip({ children, className, depth = 16 }: DraggableChip
     <div
       ref={ref}
       onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={release}
-      onPointerCancel={release}
       style={{ transition: SPRING }}
       className={cn(
         "pointer-events-auto cursor-grab touch-none select-none will-change-transform active:cursor-grabbing",

@@ -83,8 +83,8 @@ export function PhilosophySection() {
                 }}
               >
                 <Image
-                  src="/images/hero-camion-2.jpg"
-                  alt="Camión en la ruta, de vuelta sin carga"
+                  src="/images/match-camion.jpg"
+                  alt="Camión en el playón, junto a la oficina de la empresa"
                   fill
                   className="object-cover"
                 />
@@ -106,8 +106,8 @@ export function PhilosophySection() {
                 }}
               >
                 <Image
-                  src="/images/hero-planta-1.jpg"
-                  alt="Planta de acopio con camiones de granos"
+                  src="/images/match-oficina.jpg"
+                  alt="Equipo de la empresa mirando mapas y recorridos"
                   fill
                   className="object-cover"
                 />
