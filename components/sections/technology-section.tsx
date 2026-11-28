@@ -2,59 +2,96 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 
-function ScrollRevealText({ text, className }: { text: string; className?: string }) {
-  const containerRef = useRef<HTMLParagraphElement>(null);
-  const [progress, setProgress] = useState(0);
+function CriteriaList({
+  items,
+}: {
+  items: { text: string; src: string; alt: string }[];
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!containerRef.current) return;
-      
-      const rect = containerRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      
-      // Slower animation - more viewport range
-      const startOffset = windowHeight * 0.9;
-      const endOffset = windowHeight * 0.1;
-      
-      const totalDistance = startOffset - endOffset;
-      const currentPosition = startOffset - rect.top;
-      
-      const newProgress = Math.max(0, Math.min(1, currentPosition / totalDistance));
-      setProgress(newProgress);
+    const root = rootRef.current;
+    if (!root) return;
+    const blocks = [...root.querySelectorAll<HTMLElement>("[data-criterion]")];
+    const letterSets = blocks.map((block) => [...block.querySelectorAll("span")]);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      letterSets.forEach((letters) => gsap.set(letters, { opacity: 1, y: 0 }));
+      return;
+    }
+    letterSets.forEach((letters) => gsap.set(letters, { opacity: 0, y: 28 }));
+
+    let next = 0;
+    let playing = false;
+    const visible = new Set<number>();
+
+    const playNext = () => {
+      if (playing || next >= letterSets.length || !visible.has(next)) return;
+      playing = true;
+      const index = next;
+      gsap.to(letterSets[index], {
+        opacity: 1,
+        y: 0,
+        duration: 0.45,
+        stagger: 0.018,
+        ease: "power3.out",
+        onComplete: () => {
+          next = index + 1;
+          playing = false;
+          playNext();
+        },
+      });
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Initial check
-    
-    return () => window.removeEventListener("scroll", handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = blocks.indexOf(entry.target as HTMLElement);
+          if (index < 0) return;
+          if (entry.isIntersecting) visible.add(index);
+          else visible.delete(index);
+        });
+        playNext();
+      },
+      { threshold: 0.35 },
+    );
+    blocks.forEach((block) => observer.observe(block));
+
+    return () => {
+      observer.disconnect();
+      letterSets.forEach((letters) => gsap.killTweensOf(letters));
+    };
   }, []);
 
-  const words = text.split(" ");
-  
   return (
-    <p
-      ref={containerRef}
-      className={className ?? "text-2xl font-semibold leading-snug md:text-3xl lg:text-4xl"}
-    >
-      {words.map((word, index) => {
-        const wordProgress = index / words.length;
-        const isRevealed = progress > wordProgress;
-        
-        return (
-          <span
-            key={index}
-            className="transition-colors duration-150"
-            style={{
-              color: isRevealed ? "var(--foreground)" : "var(--reveal-muted)",
-            }}
+    <div ref={rootRef} className="flex flex-col gap-8 md:gap-10">
+      {items.map((item) => (
+        <article key={item.text} className="grid items-center gap-5 md:grid-cols-[17rem_1fr] md:gap-8">
+          <div className="overflow-hidden rounded-2xl bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+            <Image
+              src={item.src}
+              alt={item.alt}
+              width={900}
+              height={600}
+              className="h-52 w-full object-cover md:h-44"
+            />
+          </div>
+          <p
+            data-criterion
+            aria-label={item.text}
+            className="text-2xl font-semibold leading-snug text-foreground md:text-3xl lg:text-4xl"
           >
-            {word}{index < words.length - 1 ? " " : ""}
-          </span>
-        );
-      })}
-    </p>
+            {item.text.split("").map((char, index) => (
+              <span key={index} aria-hidden="true" className="inline-block whitespace-pre">
+                {char}
+              </span>
+            ))}
+          </p>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -332,20 +369,7 @@ export function TechnologySection() {
 
         {/* Text Content */}
         <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-8 md:gap-10">
-          {criteria.map((item) => (
-            <article key={item.text} className="grid items-center gap-5 md:grid-cols-[17rem_1fr] md:gap-8">
-              <div className="overflow-hidden rounded-2xl bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={900}
-                  height={600}
-                  className="h-52 w-full object-cover md:h-44"
-                />
-              </div>
-              <ScrollRevealText text={item.text} />
-            </article>
-          ))}
+          <CriteriaList items={criteria} />
 
           <div className="mt-20 md:mt-28">
             <h3 className="text-center text-4xl font-medium tracking-tight text-foreground md:text-5xl lg:text-6xl">
