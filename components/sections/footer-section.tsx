@@ -5,22 +5,22 @@ import { VueltaLogo } from "@/components/vuelta-logo";
 
 const footerLinks = {
   explore: [
-    { label: "Products", href: "#products" },
-    { label: "Technology", href: "#technology" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Accessories", href: "#accessories" },
+    { label: "Productos", href: "#products" },
+    { label: "Tecnología", href: "#technology" },
+    { label: "Galería", href: "#gallery" },
+    { label: "Accesorios", href: "#accessories" },
   ],
   about: [
-    { label: "Our Story", href: "#" },
-    { label: "Team", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Contact", href: "#" },
+    { label: "Nuestra historia", href: "#" },
+    { label: "Equipo", href: "#" },
+    { label: "Trabajá con nosotros", href: "#" },
+    { label: "Contacto", href: "#" },
   ],
   service: [
-    { label: "FAQ", href: "#" },
-    { label: "Shipping", href: "#" },
-    { label: "Returns", href: "#" },
-    { label: "Warranty", href: "#" },
+    { label: "Preguntas frecuentes", href: "#" },
+    { label: "Envíos", href: "#" },
+    { label: "Devoluciones", href: "#" },
+    { label: "Garantía", href: "#" },
   ],
 };
 
@@ -45,7 +45,7 @@ export function FooterSection() {
 
           {/* Explore */}
           <div>
-            <h4 className="mb-4 text-sm font-medium text-foreground">Explore</h4>
+            <h4 className="mb-4 text-sm font-medium text-foreground">Explorar</h4>
             <ul className="space-y-3">
               {footerLinks.explore.map((link) => (
                 <li key={link.label}>
@@ -62,7 +62,7 @@ export function FooterSection() {
 
           {/* About */}
           <div>
-            <h4 className="mb-4 text-sm font-medium text-foreground">About</h4>
+            <h4 className="mb-4 text-sm font-medium text-foreground">Nosotros</h4>
             <ul className="space-y-3">
               {footerLinks.about.map((link) => (
                 <li key={link.label}>
@@ -79,7 +79,7 @@ export function FooterSection() {
 
           {/* Service */}
           <div>
-            <h4 className="mb-4 text-sm font-medium text-foreground">Service</h4>
+            <h4 className="mb-4 text-sm font-medium text-foreground">Servicio</h4>
             <ul className="space-y-3">
               {footerLinks.service.map((link) => (
                 <li key={link.label}>

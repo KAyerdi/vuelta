@@ -5,43 +5,43 @@ import { FadeImage } from "@/components/fade-image";
 const accessories = [
   {
     id: 1,
-    name: "Wireless Charging Stand",
-    description: "Induction charging dock for effortless power",
+    name: "Base de carga inalámbrica",
+    description: "Base de inducción para cargar sin esfuerzo",
     price: "$89",
     image: "/images/accessory-charger.png",
   },
   {
     id: 2,
-    name: "Protective Silicone Sleeve",
-    description: "Textured grip sleeve for enhanced durability",
+    name: "Funda de silicona protectora",
+    description: "Funda texturada para más agarre y durabilidad",
     price: "$45",
     image: "/images/accessory-sleeve.png",
   },
   {
     id: 3,
-    name: "Carbon Fiber Bike Mount",
-    description: "Ultra-light mounting system for cycling",
+    name: "Soporte de carbono para bicicleta",
+    description: "Sistema de montaje ultraliviano para pedalear",
     price: "$129",
     image: "/images/accessory-bike-mount.png",
   },
   {
     id: 4,
-    name: "Premium Carry Strap",
-    description: "Adjustable strap with quick-release clips",
+    name: "Correa premium",
+    description: "Correa regulable con broches de liberación rápida",
     price: "$39",
     image: "/images/accessory-strap.png",
   },
   {
     id: 5,
-    name: "Carabiner Clip System",
-    description: "Secure attachment for hands-free carrying",
+    name: "Sistema de mosquetón",
+    description: "Enganche seguro para llevarla sin usar las manos",
     price: "$29",
     image: "/images/accessory-carabiner.png",
   },
   {
     id: 6,
-    name: "Bluetooth Speaker Base",
-    description: "High-fidelity audio dock with grip stabilizers",
+    name: "Base con parlante Bluetooth",
+    description: "Base de audio de alta fidelidad con agarre estable",
     price: "$149",
     image: "/images/accessory-speaker-base.png",
   },
@@ -53,7 +53,7 @@ export function CollectionSection() {
       {/* Section Title */}
       <div className="px-6 py-20 md:px-12 lg:px-20 md:py-10">
         <h2 className="text-3xl font-medium tracking-tight text-foreground md:text-4xl">
-          Essential Accessories
+          Accesorios esenciales
         </h2>
       </div>
 

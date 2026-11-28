@@ -1,10 +1,10 @@
 "use client";
 
 const specs = [
-  { label: "Weight", value: "400g" },
-  { label: "Capacity", value: "0.5L - 2L" },
-  { label: "Setup", value: "2 min" },
-  { label: "Packed size", value: "30 x 15 cm" },
+  { label: "Peso", value: "400 g" },
+  { label: "Capacidad", value: "0,5 L - 2 L" },
+  { label: "Armado", value: "2 min" },
+  { label: "Tamaño plegado", value: "30 x 15 cm" },
 ];
 
 export function EditorialSection() {

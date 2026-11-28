@@ -3,10 +3,11 @@
 import { useEffect, useRef } from "react"
 
 const INTERACTIVE_SELECTOR =
-  'a, button, [role="button"], input[type="submit"], label[for], select, summary, [data-cursor="hover"]'
+  'a, button:not(:disabled), input:not(:disabled), select:not(:disabled), label, summary, [role="button"]:not([aria-disabled="true"]), [data-cursor="hover"]'
 
-const BASE_SIZE = 18
-const HOVER_SIZE = 64
+const SIZE = 100
+const REST_SCALE = 0.1
+const HOVER_SCALE = 0.36
 
 export function CursorSphere() {
   const sphereRef = useRef<HTMLDivElement>(null)
@@ -20,16 +21,18 @@ export function CursorSphere() {
 
     const target = { x: -100, y: -100 }
     const current = { x: -100, y: -100 }
-    let scale = 1
-    let targetScale = 1
+    let scale = REST_SCALE
+    let targetScale = REST_SCALE
     let visible = false
+    let pressed = false
     let frame = 0
 
     const render = () => {
       current.x += (target.x - current.x) * ease
       current.y += (target.y - current.y) * ease
       scale += (targetScale - scale) * (reducedMotion ? 1 : 0.2)
-      sphere.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) translate(-50%, -50%) scale(${scale})`
+      const pressedScale = pressed ? 0.85 : 1
+      sphere.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) translate(-50%, -50%) scale(${scale * pressedScale})`
       frame = requestAnimationFrame(render)
     }
 
@@ -45,15 +48,21 @@ export function CursorSphere() {
       }
       const hovering = (event.target as Element | null)?.closest?.(INTERACTIVE_SELECTOR)
       sphere.dataset.hover = hovering ? "true" : "false"
-      targetScale = hovering ? HOVER_SIZE / BASE_SIZE : 1
+      targetScale = hovering ? HOVER_SCALE : REST_SCALE
     }
 
     const handleLeave = () => {
       visible = false
       sphere.dataset.visible = "false"
     }
-    const handleDown = () => (sphere.dataset.pressed = "true")
-    const handleUp = () => (sphere.dataset.pressed = "false")
+    const handleDown = () => {
+      pressed = true
+      sphere.dataset.pressed = "true"
+    }
+    const handleUp = () => {
+      pressed = false
+      sphere.dataset.pressed = "false"
+    }
 
     window.addEventListener("pointermove", handleMove, { passive: true })
     window.addEventListener("pointerdown", handleDown)
@@ -78,7 +87,7 @@ export function CursorSphere() {
       data-hover="false"
       data-pressed="false"
       className="cursor-sphere pointer-events-none fixed top-0 left-0 z-[9999]"
-      style={{ width: BASE_SIZE, height: BASE_SIZE }}
+      style={{ width: SIZE, height: SIZE }}
     />
   )
 }

@@ -9,25 +9,25 @@ const word = "VUELTA";
 const sideImages = [
   {
     src: "https://images.unsplash.com/photo-1517824806704-9040b037703b?q=80&w=1000",
-    alt: "Mountain hiking adventure",
+    alt: "Excursión en la montaña",
     position: "left",
     span: 1,
   },
   {
     src: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1000",
-    alt: "Camping under stars",
+    alt: "Camping bajo las estrellas",
     position: "left",
     span: 1,
   },
   {
     src: "https://images.unsplash.com/photo-1533873984035-25970ab07461?q=80&w=1000",
-    alt: "Forest exploration",
+    alt: "Exploración en el bosque",
     position: "right",
     span: 1,
   },
   {
     src: "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?q=80&w=1000",
-    alt: "Lake camping view",
+    alt: "Camping junto al lago",
     position: "right",
     span: 1,
   },
@@ -128,7 +128,7 @@ export function HeroSection() {
             >
               <Image
                 src="/images/hero-main.png"
-                alt="Mountain landscape with camping tent at sunset"
+                alt="Paisaje de montaña con carpa al atardecer"
                 fill
                 className="object-cover"
                 priority
@@ -139,7 +139,7 @@ export function HeroSection() {
                 className="absolute inset-0 flex items-end overflow-hidden"
                 style={{ opacity: textOpacity }}
               >
-                <h1 className="w-full text-[22vw] font-medium leading-[0.8] tracking-tighter text-white">
+                <h1 className="w-full text-[22vw] font-medium leading-[0.8] tracking-[0.06em] text-white">
                   {word.split("").map((letter, index) => (
                     <span
                       key={index}
@@ -198,9 +198,9 @@ export function HeroSection() {
       {/* Tagline Section */}
       <div className="px-6 pt-32 pb-28 md:pt-48 md:px-12 md:pb-36 lg:px-20 lg:pt-56 lg:pb-44">
         <p className="mx-auto max-w-2xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
-          Lightweight, durable
+          Liviana, resistente
           <br />
-          and adventure-ready.
+          y lista para la aventura.
         </p>
       </div>
     </section>

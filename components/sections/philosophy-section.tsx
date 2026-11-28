@@ -66,7 +66,7 @@ export function PhilosophySection() {
               style={{ opacity: titleOpacity }}
             >
               <h2 className="text-[12vw] font-medium leading-[0.95] tracking-tighter text-foreground md:text-[10vw] lg:text-[8vw] text-center px-6">
-                Meet Alpine & Forest.
+                Conocé Alpine y Forest.
               </h2>
             </div>
 
@@ -84,7 +84,7 @@ export function PhilosophySection() {
               >
                 <Image
                   src="/images/product-backpack.png"
-                  alt="V1 Expedition Backpack in alpine setting"
+                  alt="Mochila V1 Expedition en un entorno alpino"
                   fill
                   className="object-cover"
                 />
@@ -107,7 +107,7 @@ export function PhilosophySection() {
               >
                 <Image
                   src="/images/02cdc426-dff4-4dff-b131-1b134c3699b5.png"
-                  alt="V1 Thermal mug in forest setting"
+                  alt="Taza térmica V1 en el bosque"
                   fill
                   className="object-cover"
                 />
@@ -126,11 +126,11 @@ export function PhilosophySection() {
       <div className="px-6 py-20 md:px-12 md:py-28 lg:px-20 lg:py-36 lg:pb-14">
         <div className="text-center">
           <p className="text-xs uppercase tracking-widest text-muted-foreground">
-            First generation
+            Primera generación
           </p>
           <p className="mt-8 leading-relaxed text-muted-foreground text-3xl text-center">
-            Alpine & Forest are high-tech outdoor accessories designed for modern adventurers. 
-            Lightweight, durable, and engineered for extreme conditions.
+            Alpine y Forest son accesorios de alta tecnología para el aire libre, pensados para quienes salen a explorar.
+            Livianos, resistentes y preparados para condiciones extremas.
           </p>
         </div>
       </div>

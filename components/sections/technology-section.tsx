@@ -47,7 +47,7 @@ function ScrollRevealText({ text }: { text: string }) {
             key={index}
             className="transition-colors duration-150"
             style={{
-              color: isRevealed ? "var(--foreground)" : "#e4e4e7",
+              color: isRevealed ? "var(--foreground)" : "var(--reveal-muted)",
             }}
           >
             {word}{index < words.length - 1 ? " " : ""}
@@ -61,25 +61,25 @@ function ScrollRevealText({ text }: { text: string }) {
 const sideImages = [
   {
     src: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?q=80&w=1000",
-    alt: "Forest trail",
+    alt: "Sendero en el bosque",
     position: "left",
     span: 1,
   },
   {
     src: "https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?q=80&w=1000",
-    alt: "Mountain peak",
+    alt: "Cima de montaña",
     position: "left",
     span: 1,
   },
   {
     src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1000",
-    alt: "Alpine landscape",
+    alt: "Paisaje alpino",
     position: "right",
     span: 1,
   },
   {
     src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000",
-    alt: "Snow mountain",
+    alt: "Montaña nevada",
     position: "right",
     span: 1,
   },
@@ -91,7 +91,7 @@ export function TechnologySection() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [textProgress, setTextProgress] = useState(0);
   
-  const descriptionText = "Experience outdoor gear reimagined with cutting-edge technology. Alpine & Forest accessories combine ultra-lightweight materials, intelligent temperature control, and weather-resistant engineering to elevate every adventure. From mountain peaks to forest trails, your gear adapts to the conditions.";
+  const descriptionText = "Equipamiento para el aire libre, reinventado con tecnología de punta. Los accesorios Alpine y Forest combinan materiales ultralivianos, control inteligente de temperatura e ingeniería resistente al clima para llevar cada aventura más lejos. De las cumbres al bosque, tu equipo se adapta a las condiciones.";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -103,6 +103,11 @@ export function TechnologySection() {
       const progress = Math.max(0, Math.min(1, scrolled / scrollableHeight));
       
       setScrollProgress(progress);
+
+      if (textSectionRef.current) {
+        const themeTop = textSectionRef.current.getBoundingClientRect().top;
+        document.documentElement.classList.toggle("dark", themeTop < window.innerHeight * 0.72);
+      }
 
       // Text scroll progress
       if (textSectionRef.current) {
@@ -125,6 +130,7 @@ export function TechnologySection() {
     
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      document.documentElement.classList.remove("dark");
     };
   }, []);
 
@@ -148,7 +154,7 @@ export function TechnologySection() {
   const grayscaleAmount = Math.round((1 - textProgress) * 100);
 
   return (
-    <section ref={sectionRef} className="relative bg-foreground">
+    <section ref={sectionRef} className="relative bg-[#142B45]">
       {/* Sticky container for scroll animation */}
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="flex h-full w-full items-center justify-center">
@@ -199,18 +205,18 @@ export function TechnologySection() {
             >
               <Image
                 src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?q=80&w=2000"
-                alt="Aerial view of camping expedition in wilderness"
+                alt="Vista aérea de una expedición de camping"
                 fill
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-foreground/40" />
+              <div className="absolute inset-0 bg-black/40" />
               
               {/* Title Text - Fades out word by word with blur */}
               <div 
                 className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
               >
                 <h2 className="max-w-3xl font-medium leading-tight tracking-tight text-white md:text-5xl lg:text-7xl text-5xl">
-                  {["Technology", "Meets", "Wilderness."].map((word, index) => {
+                  {["Tecnología", "en", "lo salvaje."].map((word, index) => {
                     // Each word fades out sequentially based on scrollProgress
                     const wordFadeStart = index * 0.07; // Technology: 0, Meets: 0.07, Wilderness: 0.14
                     const wordFadeEnd = wordFadeStart + 0.07;
