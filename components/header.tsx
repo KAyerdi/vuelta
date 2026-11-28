@@ -7,16 +7,6 @@ import { VueltaLogo } from "@/components/vuelta-logo";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -32,7 +22,6 @@ export function Header() {
     };
   }, [isMenuOpen]);
 
-  const onPhoto = !isScrolled && !isMenuOpen;
   const headerShadow =
     "rgba(14, 63, 126, 0.04) 0px 0px 0px 1px, rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.04) 0px 6px 6px -3px, rgba(14, 63, 126, 0.04) 0px 12px 12px -6px, rgba(14, 63, 126, 0.04) 0px 24px 24px -12px";
 
@@ -47,14 +36,14 @@ export function Header() {
       />
     )}
     <header 
-      className={`fixed top-4 left-1/2 z-50 w-[90%] max-w-3xl -translate-x-1/2 overflow-hidden transition-all duration-300 ${isMenuOpen ? "rounded-[1.75rem] bg-background backdrop-blur-md md:rounded-full" : isScrolled ? "rounded-full bg-background/95 backdrop-blur-md" : "rounded-full bg-transparent"}`}
+      className={`fixed top-4 left-1/2 z-50 w-[90%] max-w-3xl -translate-x-1/2 overflow-hidden bg-background/95 backdrop-blur-md transition-all duration-300 ${isMenuOpen ? "rounded-[1.75rem] md:rounded-full" : "rounded-full"}`}
       style={{
-        boxShadow: isScrolled || isMenuOpen ? headerShadow : "none"
+        boxShadow: headerShadow
       }}
     >
       <div className="flex items-center justify-between transition-all duration-300 px-2 pl-5 py-2">
         {/* Logo */}
-        <Link href="#" aria-label="Vuelta, inicio" className={`flex items-center transition-colors duration-300 ${onPhoto ? "text-white" : "text-foreground"}`}>
+        <Link href="#" aria-label="Vuelta, inicio" className="flex items-center text-foreground transition-colors duration-300">
           <VueltaLogo />
         </Link>
 
@@ -62,19 +51,19 @@ export function Header() {
         <nav className="hidden items-center gap-10 md:flex">
           <Link
             href="#products"
-            className={`text-sm transition-colors ${onPhoto ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
+            className="text-sm font-medium text-foreground transition-colors"
           >
             El problema
           </Link>
           <Link
             href="#technology"
-            className={`text-sm transition-colors ${onPhoto ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
+            className="text-sm font-medium text-foreground transition-colors"
           >
             Tecnología
           </Link>
           <Link
             href="#gallery"
-            className={`text-sm transition-colors ${onPhoto ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
+            className="text-sm font-medium text-foreground transition-colors"
           >
             Galería
           </Link>
@@ -84,7 +73,7 @@ export function Header() {
         <div className="hidden items-center gap-6 md:flex">
           <Link
             href="#reserve"
-            className={`px-4 py-2 text-sm font-medium transition-all rounded-full ${onPhoto ? "bg-white text-foreground hover:bg-white/90" : "bg-foreground text-background hover:opacity-80"}`}
+            className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-all hover:opacity-80"
           >
             Comprar el producto
           </Link>
@@ -94,7 +83,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className={`mr-1 flex h-10 w-10 items-center justify-center rounded-full transition-colors md:hidden ${onPhoto ? "text-white" : "text-foreground"}`}
+          className="mr-1 flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors md:hidden"
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={isMenuOpen}
         >
