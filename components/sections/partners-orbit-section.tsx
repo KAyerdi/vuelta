@@ -115,7 +115,7 @@ export function PartnersOrbitSection() {
         >
           <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[7.25rem] -translate-x-1/2 -translate-y-1/2 text-center text-white md:w-[min(32rem,70vw)]">
             <h2 className="text-[1.35rem] font-medium leading-[1.05] tracking-tight md:text-[clamp(1.7rem,3.4vw,3.25rem)]">
-              Las empresas que participan de la hackathon
+              Estas empresas confían en nosotros
             </h2>
           </div>
 

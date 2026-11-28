@@ -78,12 +78,6 @@ export function Header() {
           >
             Galería
           </Link>
-          <Link
-            href="#accessories"
-            className={`text-sm transition-colors ${onPhoto ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
-          >
-            Así se ve
-          </Link>
         </nav>
 
         {/* CTA */}
@@ -132,13 +126,6 @@ export function Header() {
             onClick={() => setIsMenuOpen(false)}
           >
             Galería
-          </Link>
-          <Link
-            href="#accessories"
-            className="rounded-xl px-3 py-2.5 text-base text-foreground"
-            onClick={() => setIsMenuOpen(false)}
-          >
-            Así se ve
           </Link>
           <Link
             href="#reserve"

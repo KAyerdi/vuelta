@@ -211,10 +211,7 @@ export function HeroSection() {
 
     <section className="relative z-10 bg-background px-6 pt-16 pb-28 md:px-12 md:pt-24 md:pb-36 lg:px-20 lg:pb-44">
         <p className="mx-auto max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
-          Cada viaje tiene otra oportunidad.
-        </p>
-        <p className="mx-auto mt-4 text-center text-sm tracking-wide text-muted-foreground md:text-base">
-          Logistics Intelligence & Route Optimization.
+          Somos una App que conecta empresas que necesitan transportar mercadería con camioneros disponibles.
         </p>
 
         <div className="mx-auto mt-16 max-w-6xl md:mt-24">

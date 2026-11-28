@@ -9,7 +9,6 @@ const footerLinks = {
     { label: "El problema", href: "#products" },
     { label: "Tecnología", href: "#technology" },
     { label: "Galería", href: "#gallery" },
-    { label: "Así se ve", href: "#accessories" },
   ],
   about: [
     { label: "Nuestra historia", href: "#" },
