@@ -269,16 +269,16 @@ export function TechnologySection() {
                     return (
                       <span
                         key={index}
-                        className="inline-block"
+                        className="inline"
                         style={{
                           opacity: wordOpacity,
                           filter: `blur(${wordBlur}px)`,
                           transition: 'opacity 0.1s linear, filter 0.1s linear',
-                          marginRight: index === 1 || index === 3 ? "0" : "0.3em",
                         }}
                       >
                         {word}
-                        {index === 1 && <br />}
+                        {index === 0 || index === 2 ? "\u00A0" : ""}
+                        {index === 1 ? <br /> : null}
                       </span>
                     );
                   })}

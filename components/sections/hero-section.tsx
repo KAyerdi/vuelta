@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 const word = "VUELTA";
 
 const opportunityCards = [
@@ -31,6 +32,57 @@ const thirdCard = {
 
 const cardCaptionClass =
   "mt-6 text-center text-2xl font-medium leading-snug text-foreground md:mt-8 md:text-3xl lg:text-4xl";
+
+const appLine =
+  "App que conecta empresas que necesitan transportar mercadería con camioneros disponibles.";
+
+function AppLine() {
+  const lineRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = lineRef.current;
+    if (!el) return;
+    const letters = el.querySelectorAll("span");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      gsap.set(letters, { opacity: 1, y: 0 });
+      return;
+    }
+    gsap.set(letters, { opacity: 0, y: 28 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        gsap.to(letters, {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.028,
+          ease: "power3.out",
+        });
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      gsap.killTweensOf(letters);
+    };
+  }, []);
+
+  return (
+    <p
+      ref={lineRef}
+      className="mx-auto mt-8 max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:mt-10 md:text-3xl lg:text-[2.5rem] lg:leading-snug"
+    >
+      {appLine.split("").map((char, index) => (
+        <span key={index} className="inline-block whitespace-pre">
+          {char}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 const sideImages = [
   {
@@ -250,25 +302,19 @@ export function HeroSection() {
 
           <h1
             ref={wordRef}
-            className="mt-20 w-full overflow-hidden text-center text-[18vw] font-medium leading-[0.8] tracking-[0.06em] text-foreground md:mt-28 md:text-[14vw]"
+            className="mt-20 w-full overflow-hidden bg-[#0A0A0A] py-8 text-center text-[18vw] font-medium leading-[0.8] tracking-[0.06em] text-white md:mt-28 md:py-12 md:text-[14vw]"
           >
             {word.split("").map((letter, index) => (
               <span
                 key={index}
-                className={`inline-block opacity-0 ${wordVisible ? "animate-[slideUp_0.8s_ease-out_forwards]" : "translate-y-full"}`}
-                style={{
-                  animationDelay: wordVisible ? `${index * 0.08}s` : undefined,
-                  transition: "all 1.5s",
-                  transitionTimingFunction: "cubic-bezier(0.86, 0, 0.07, 1)",
-                }}
+                className={`inline-block text-white opacity-0 ${wordVisible ? "animate-[slideUp_0.8s_ease-out_forwards]" : "translate-y-full"}`}
+                style={{ animationDelay: wordVisible ? `${index * 0.08}s` : undefined }}
               >
                 {letter}
               </span>
             ))}
           </h1>
-          <p className="mx-auto mt-8 max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:mt-10 md:text-3xl lg:text-[2.5rem] lg:leading-snug">
-            App que conecta empresas que necesitan transportar mercadería con camioneros disponibles.
-          </p>
+          <AppLine />
         </div>
     </section>
     </>
