@@ -302,12 +302,12 @@ export function HeroSection() {
 
           <h1
             ref={wordRef}
-            className="mt-20 w-full overflow-hidden bg-[#0A0A0A] py-8 text-center text-[18vw] font-medium leading-[0.8] tracking-[0.06em] text-white md:mt-28 md:py-12 md:text-[14vw]"
+            className="mt-20 w-full overflow-hidden text-center text-[18vw] font-medium leading-[0.8] tracking-[0.06em] text-foreground md:mt-28 md:text-[14vw]"
           >
             {word.split("").map((letter, index) => (
               <span
                 key={index}
-                className={`inline-block text-white opacity-0 ${wordVisible ? "animate-[slideUp_0.8s_ease-out_forwards]" : "translate-y-full"}`}
+                className={`inline-block text-foreground opacity-0 ${wordVisible ? "animate-[slideUp_0.8s_ease-out_forwards]" : "translate-y-full"}`}
                 style={{ animationDelay: wordVisible ? `${index * 0.08}s` : undefined }}
               >
                 {letter}
