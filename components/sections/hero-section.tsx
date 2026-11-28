@@ -10,14 +10,27 @@ const opportunityCards = [
     alt: "Semirremolque blanco en la ruta al atardecer",
     width: 1024,
     height: 481,
+    text: "65 % de los transportistas encuestados dice que vuelve vacío siempre o casi siempre",
   },
   {
     src: "/images/tagline/puerto-granos.png",
     alt: "Camiones con granos rumbo a los silos del puerto",
     width: 1024,
     height: 477,
+    text: "Cerca de 1 millón de camiones con granos entraron al Gran Rosario en seis meses.",
   },
 ];
+
+const thirdCard = {
+  src: "/images/tagline/carga-deposito.jpg",
+  alt: "Acoplado cargado con cajas junto al depósito",
+  width: 973,
+  height: 1024,
+  text: "El problema no es solamente que los camiones vuelvan vacíos. Es que las oportunidades de conectar esos viajes con nuevas cargas no se detectan a tiempo.",
+};
+
+const cardCaptionClass =
+  "mt-6 text-center text-2xl font-medium leading-snug text-foreground md:mt-8 md:text-3xl lg:text-4xl";
 
 const sideImages = [
   {
@@ -48,7 +61,9 @@ const sideImages = [
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const wordRef = useRef<HTMLHeadingElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [wordVisible, setWordVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,10 +85,22 @@ export function HeroSection() {
     };
   }, []);
 
-  // Text fades out first (0 to 0.2)
-  const textOpacity = Math.max(0, 1 - (scrollProgress / 0.2));
-  
-  // Image transforms start after text fades (0.2 to 1)
+  useEffect(() => {
+    const el = wordRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setWordVisible(true);
+        observer.disconnect();
+      },
+      { threshold: 0.45 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Image transforms start after the first part of the scroll (0.2 to 1)
   const imageProgress = Math.max(0, Math.min(1, (scrollProgress - 0.2) / 0.8));
   
   // Smooth interpolations
@@ -147,29 +174,6 @@ export function HeroSection() {
                 className="object-cover"
                 priority
               />
-              
-              {/* Overlay Text - Fades out first */}
-              <div 
-                className="pointer-events-none absolute inset-0 flex items-end overflow-hidden"
-                style={{ opacity: textOpacity }}
-              >
-                <h1 className="w-full text-[22vw] font-medium leading-[0.8] tracking-[0.06em] text-white">
-                  {word.split("").map((letter, index) => (
-                    <span
-                      key={index}
-                      className="inline-block animate-[slideUp_0.8s_ease-out_forwards] opacity-0"
-                      style={{
-                        animationDelay: `${index * 0.08}s`,
-                        transition: 'all 1.5s',
-                        transitionTimingFunction: 'cubic-bezier(0.86, 0, 0.07, 1)',
-                      }}
-                    >
-                      {letter}
-                    </span>
-                  ))}
-                </h1>
-              </div>
-
             </div>
 
             {/* Right Column */}
@@ -211,32 +215,60 @@ export function HeroSection() {
 
     <section className="relative z-10 bg-background px-6 pt-16 pb-28 md:px-12 md:pt-24 md:pb-36 lg:px-20 lg:pb-44">
         <p className="mx-auto max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:text-3xl lg:text-[2.5rem] lg:leading-snug">
-          Somos una App que conecta empresas que necesitan transportar mercadería con camioneros disponibles.
+          Nacimos para resolver el siguiente problema
         </p>
 
         <div className="mx-auto mt-16 max-w-6xl md:mt-24">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-10">
             {opportunityCards.map((card) => (
-              <div key={card.src} className="overflow-hidden rounded-2xl">
-                <Image
-                  src={card.src}
-                  alt={card.alt}
-                  width={card.width}
-                  height={card.height}
-                  className="h-auto w-full object-cover"
-                />
+              <div key={card.src}>
+                <div className="overflow-hidden rounded-2xl">
+                  <Image
+                    src={card.src}
+                    alt={card.alt}
+                    width={card.width}
+                    height={card.height}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+                <p className={cardCaptionClass}>{card.text}</p>
               </div>
             ))}
           </div>
-          <div className="mt-4 overflow-hidden rounded-2xl md:mt-5">
-            <Image
-              src="/images/tagline/carga-deposito.jpg"
-              alt="Acoplado cargado con cajas junto al depósito"
-              width={973}
-              height={1024}
-              className="h-auto w-full"
-            />
+          <div className="mt-12 md:mt-16">
+            <div className="overflow-hidden rounded-2xl">
+              <Image
+                src={thirdCard.src}
+                alt={thirdCard.alt}
+                width={thirdCard.width}
+                height={thirdCard.height}
+                className="h-auto w-full"
+              />
+            </div>
+            <p className={cardCaptionClass}>{thirdCard.text}</p>
           </div>
+
+          <h1
+            ref={wordRef}
+            className="mt-20 w-full overflow-hidden text-center text-[18vw] font-medium leading-[0.8] tracking-[0.06em] text-foreground md:mt-28 md:text-[14vw]"
+          >
+            {word.split("").map((letter, index) => (
+              <span
+                key={index}
+                className={`inline-block opacity-0 ${wordVisible ? "animate-[slideUp_0.8s_ease-out_forwards]" : "translate-y-full"}`}
+                style={{
+                  animationDelay: wordVisible ? `${index * 0.08}s` : undefined,
+                  transition: "all 1.5s",
+                  transitionTimingFunction: "cubic-bezier(0.86, 0, 0.07, 1)",
+                }}
+              >
+                {letter}
+              </span>
+            ))}
+          </h1>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-2xl leading-relaxed text-muted-foreground md:mt-10 md:text-3xl lg:text-[2.5rem] lg:leading-snug">
+            App que conecta empresas que necesitan transportar mercadería con camioneros disponibles.
+          </p>
         </div>
     </section>
     </>

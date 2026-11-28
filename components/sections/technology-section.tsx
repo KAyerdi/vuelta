@@ -114,6 +114,27 @@ export function TechnologySection() {
     },
   ];
 
+  const businessCards = [
+    {
+      title: "B2B",
+      text: "Empresas como clientes.",
+      src: "/images/match-oficina.jpg",
+      alt: "Equipo de la empresa mirando mapas y recorridos",
+    },
+    {
+      title: "Suscripción",
+      text: "Acceso a matching, búsqueda de transporte, optimización y analítica logística.",
+      src: "/images/opera/empresa-datos.jpg",
+      alt: "Datos de la empresa en la plataforma de VUELTA",
+    },
+    {
+      title: "Cliente que paga",
+      text: "Empresas.",
+      src: "/images/match-camion.jpg",
+      alt: "Camión en el playón, junto a la oficina de la empresa",
+    },
+  ];
+
   useEffect(() => {
     const handleScroll = () => {
       if (!sectionRef.current) return;
@@ -325,6 +346,36 @@ export function TechnologySection() {
               <ScrollRevealText text={item.text} />
             </article>
           ))}
+
+          <div className="mt-20 md:mt-28">
+            <h3 className="text-center text-4xl font-medium tracking-tight text-foreground md:text-5xl lg:text-6xl">
+              Modelo de negocio
+            </h3>
+            <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 md:grid-cols-3 md:gap-8">
+              {businessCards.map((card) => (
+                <article key={card.title}>
+                  <div className="overflow-hidden rounded-2xl bg-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+                    <Image
+                      src={card.src}
+                      alt={card.alt}
+                      width={900}
+                      height={600}
+                      className="h-64 w-full object-cover md:h-52"
+                    />
+                  </div>
+                  <h4 className="mt-6 text-center text-3xl font-medium leading-tight text-foreground md:text-4xl">
+                    {card.title}
+                  </h4>
+                  <p className="mt-3 text-center text-2xl leading-snug text-foreground md:text-3xl">
+                    {card.text}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <p className="mx-auto mt-16 max-w-4xl text-center text-2xl font-medium leading-snug text-foreground md:mt-20 md:text-3xl lg:text-4xl">
+              VUELTA busca reducir los kilómetros recorridos sin carga, generar nuevas oportunidades de ingresos para los transportistas y disminuir los costos logísticos de las empresas.
+            </p>
+          </div>
         </div>
       </div>
     </section>

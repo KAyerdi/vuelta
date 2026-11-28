@@ -121,26 +121,6 @@ export function PhilosophySection() {
           </div>
         </div>
       </div>
-
-      {/* Description */}
-      <div className="px-6 py-20 md:px-12 md:py-28 lg:px-20 lg:py-36 lg:pb-14">
-        <div className="text-center">
-          <p className="text-xs uppercase tracking-widest text-muted-foreground">
-            Y cuesta caro
-          </p>
-          <p className="mx-auto mt-8 max-w-3xl leading-relaxed text-muted-foreground text-2xl text-center md:text-3xl">
-            El 65% de los transportistas encuestados dice que vuelve vacío siempre o casi siempre.
-            Cerca de 1 millón de camiones con granos entraron al Gran Rosario en seis meses.
-            El problema no es solamente que los camiones vuelvan vacíos. Es que las oportunidades de conectar esos viajes con nuevas cargas no se detectan a tiempo.
-          </p>
-          <p className="mx-auto mt-10 max-w-3xl text-xl leading-relaxed text-foreground">
-            VUELTA conecta viajes con cargas. El transportista publica su viaje y su camión. La empresa publica lo que necesita mover.
-          </p>
-          <p className="mt-6 text-xs text-muted-foreground">
-            Fuentes: encuesta a 418 transportistas y datos del Gran Rosario.
-          </p>
-        </div>
-      </div>
     </section>
   );
 }
